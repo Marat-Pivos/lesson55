@@ -1,21 +1,19 @@
 #include "LOGIC.h"
 
-int recursion(int x, int n) {
-	if (n == 1) {
-		return x;
+int recursion(int array[], int size) {
+	if (size == 1) {
+		return array[0];
 	}
+	size--;
 
-	return recursion(x, n - 1) * x;
+	return recursion(array, size) + array[size];
 }
 
-int power(int x, int n) {
-	if (n < 0) {
-		n *= -1;
-	}
+int sum(int array[], int size){
 
-	if (n < 0) {
+	if (size <= 0 || array == nullptr) {
 		return 0;
 	}
 
-	return power(x, n);
+	return recursion(array, size);
 }
